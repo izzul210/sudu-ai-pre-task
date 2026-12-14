@@ -1,0 +1,187 @@
+/*
+ * Colours follow the shop floor: machine-cabinet greys for the surfaces, and the RAL signal colours
+ * used on stack lights for status. Colour is kept for status and for overdue work.
+ */
+:root {
+  --ink: #23282b;
+  --ink-muted: #586166;
+  --cabinet: #2f3538;
+  --page: #f1f3f2;
+  --surface: #ffffff;
+  --line: #d4d9d7;
+  --line-strong: #8a9496;
+  --surface-hover: #f7f9f8;
+
+  --signal-blue: #00538a;
+  --signal-blue-dark: #003f69;
+  --signal-red: #a52a24;
+  --signal-red-tint: #fbefee;
+
+  --lamp-off: #565e62;
+  --lamp-yellow: #f6b100;
+  --lamp-blue: #58a9e8;
+  --lamp-green: #46bd83;
+
+  --font-text: 'Barlow', system-ui, sans-serif;
+  --font-label: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --radius: 5px;
+  --radius-large: 8px;
+  --shadow: 0 1px 2px rgb(35 40 43 / 6%);
+  --gutter: clamp(1rem, 3vw, 2rem);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Keeps the page still behind an open dialog. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font-text);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-label);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal-blue);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--ink);
+}
+
+.button--primary {
+  border-color: var(--signal-blue);
+  background: var(--signal-blue);
+  color: #fff;
+}
+
+.button--primary:hover {
+  border-color: var(--signal-blue-dark);
+  background: var(--signal-blue-dark);
+}
+
+/* Busy buttons stay focusable, so keyboard users do not lose their place while saving. */
+.button[aria-disabled='true'],
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.control {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.control::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+select.control {
+  padding-right: 2.25rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323282b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.625rem center;
+  background-size: 1.125rem;
+  background-repeat: no-repeat;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--signal-red);
+  box-shadow: 0 0 0 1px var(--signal-red);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.message {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid;
+  border-radius: var(--radius);
+}
+
+.message--error {
+  border-color: var(--signal-red);
+  background: var(--signal-red-tint);
+}
+
+/* Comfortable to tap on a tablet, including with gloves. */
+@media (pointer: coarse) {
+  .button,
+  .control {
+    min-height: 2.75rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

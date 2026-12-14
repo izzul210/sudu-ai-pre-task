@@ -1,0 +1,38 @@
+{
+  "name": "production-order-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production order dashboard for an ERP platform (Vue 3, Express, PostgreSQL)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "db:up": "docker compose up --detach --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend --",
+    "db:reset": "npm run db:seed -w backend -- --reset",
+    "db:benchmark": "npm run db:benchmark -w backend",
+    "predev": "npm run db:migrate && npm run db:seed",
+    "dev": "concurrently --names api,web --prefix-colors blue,green --kill-others-on-fail \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "test:unit": "npm run test:unit -w backend && npm test -w frontend",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}

@@ -1,0 +1,24 @@
+# Render Blueprint for the API. Deployment steps are in docs/deployment.md.
+services:
+  - type: web
+    name: production-order-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build -w backend
+    # Migrations are safe to repeat, and take a lock so two starting servers cannot clash.
+    startCommand: node backend/dist/db/migrate.js && exec node backend/dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Render asks for it once. Paste the Neon connection string.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PLANT_TIMEZONE
+        value: Asia/Kuala_Lumpur
+      - key: TRUSTED_PROXIES
+        value: "1"
