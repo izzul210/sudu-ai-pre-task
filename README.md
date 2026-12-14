@@ -1,8 +1,12 @@
 # Production Order Dashboard
 
 A dashboard where manufacturing managers view, create and update production orders. It is a module
-for an ERP platform, built with Vue 3, Node.js and PostgreSQL. It includes two of the optional extras,
-JWT sign-in and a mock AI priority score. Deployment is configured, but there is no live URL yet.
+for an ERP platform, built with Vue 3, Node.js and PostgreSQL. It includes all three optional
+extras: JWT sign-in, a mock AI priority score and a live demo.
+
+**Live demo:** <https://sudu-ai-pre-task.vercel.app>. Sign in as **manager** with the password
+**demo1234**. The first sign-in can take a minute or more, because the free API server sleeps when
+nobody is using it.
 
 ![The dashboard, listing production orders by priority](docs/screenshot.png)
 

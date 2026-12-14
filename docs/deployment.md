@@ -2,9 +2,10 @@
 
 [Back to the README](../README.md)
 
-The app is **not deployed yet**. The configuration is ready for three free services: Vercel (web
-app), Render (API) and Neon (PostgreSQL). Neon is used because Render's own free databases expire
-after 30 days.
+The app runs at <https://sudu-ai-pre-task.vercel.app>, on three free services: Vercel (web app), Render
+(API) and Neon (PostgreSQL). Neon is used because Render's own free databases expire after 30 days.
+
+To deploy your own copy:
 
 1. **Neon:** create a project and copy its **direct** connection string, with connection pooling turned
    off. Migrations take a lock that does not work through Neon's pooler.
